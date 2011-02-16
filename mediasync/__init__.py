@@ -124,7 +124,6 @@ def sync(client=None, force=False, verbose=True):
             # combine_files() is only interested in CSS/JS files.
             continue
         filedata, dirname = filedata
-
         content_type = mimetypes.guess_type(joinfile)[0] or 'application/octet-stream'
 
         remote_path = joinfile
@@ -150,7 +149,9 @@ def sync(client=None, force=False, verbose=True):
                 # calculate local and remote paths
                 filepath = os.path.join(dirpath, filename)
                 remote_path = "%s/%s" % (dirname, filename)
-
+                if msettings.get('MIMETYPES'):
+                    for mime_type, extension in msettings.get('MIMETYPES').items():
+                        mimetypes.add_type(mime_type, extension)
                 content_type = mimetypes.guess_type(filepath)[0] or 'application/octet-stream'
 
                 if not is_syncable_file(os.path.basename(filename)) or not os.path.isfile(filepath):
