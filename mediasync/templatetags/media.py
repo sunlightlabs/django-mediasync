@@ -36,7 +36,7 @@ class BaseTagNode(template.Node):
         to the gzipped version of files that are allowed to be compressed.
         Clients without gzip support will be served the original media.
         """
-        if 'request' in context and client.supports_gzip():
+        if 'request' in context and client.supports_gzip() and not msettings.get('FORCE_NON_GZIP'):
             enc = context['request'].META.get('HTTP_ACCEPT_ENCODING', '')
             return 'gzip' in enc and msettings['SERVE_REMOTE']
         return False
